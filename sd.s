@@ -599,7 +599,12 @@ sdc_read_data:	if	REALHW
 ;   This also handles wrapping into new 512KB regions of TED2 memory.
 ;
 
-spi_rd_fast:	TED_SPI_ARD_ON
+spi_rd_fast:	csl				; Slow SD read patch: read sectors at
+						; the CPU's low speed. The accelerated
+						; read under TAI at full speed slips
+						; on some first-generation PC Engines
+						; (see README.md).
+		TED_SPI_ARD_ON
 
 		lda	<sdc_data_addr + 0
 		sta	.start_xfer + 3
@@ -664,6 +669,7 @@ spi_rd_fast:	TED_SPI_ARD_ON
 		ldx	#SDC_OK
 
 .timeout:	TED_SPI_ARD_OFF
+		csh				; Back to high speed.
 
 		txa				; Set the N & Z result flags.
 		rts

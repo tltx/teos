@@ -125,7 +125,7 @@ msg_system_info:db	"%>%p5%xl",0
 		db	"Support Forum   : http://krikzz.com",$0A,$0A,$0A
 
 		db	"%p2"
-		db	"TEOS (Turbo EverDrive OS)",$0A
+		db	"TEOS + slow SD read patch",$0A
 		db	"Developed by J. Brandwood",$0A,$0A
 		db	"%p0"
 		db	"%r"
